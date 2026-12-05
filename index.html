@@ -107,6 +107,19 @@
     body{padding-bottom:50px}
   }
 </style>
+<!-- Google Ads (same account + conversion actions as the old Snow Village HVAC page) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=AW-17928452553"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'AW-17928452553');
+  gtag('config', 'AW-17928452553/WWRyCNaMqcUcEMnz-eRC', { 'phone_conversion_number': '(516) 687-6002' });
+  document.addEventListener('click', function (e) {
+    var a = e.target.closest && e.target.closest('a[href^="tel:"]');
+    if (a) gtag('event', 'conversion', { 'send_to': 'AW-17928452553/ptAfCKiUo7scEMnz-eRC' });
+  }, true);
+</script>
 </head>
 <body>
 
@@ -333,6 +346,7 @@ document.getElementById('qf').addEventListener('submit', function (e) {
   var f = e.target, btn = f.querySelector('button'), msg = document.getElementById('qf-msg');
   var data = new URLSearchParams(new FormData(f)); data.append('page', location.href);
   btn.disabled = true; btn.textContent = 'Sending…';
+  try { var em=(f.elements['email']||{}).value||'', ph=((f.elements['phone']||{}).value||'').replace(/\D/g,''); if(ph.length==10) ph='1'+ph; var ud={}; if(em) ud.email=em.trim().toLowerCase(); if(ph.length==11) ud.phone_number='+'+ph; if(ud.email||ud.phone_number) gtag('set','user_data',ud); gtag('event','conversion',{'send_to':'AW-17928452553/C_vPCKLTjbscEMnz-eRC'}); } catch (err) {}
   fetch('https://script.google.com/macros/s/AKfycbw9EtwjO1sklYIJxmBacBaiXuRi6SymAhqTEetUZrj-qF5ySLpgLcpiiqocoTeKAXN7/exec', { method: 'POST', mode: 'no-cors', body: data })
     .then(function () { f.reset(); msg.style.color = '#1E7A3C'; msg.textContent = "Thanks! We'll call you back within one business day."; })
     .catch(function () { msg.style.color = '#C8372D'; msg.textContent = 'Something went wrong. Please call (516) 687-6002.'; })
