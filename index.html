@@ -265,24 +265,26 @@
         <li>1-year full warranty, parts and labor</li>
       </ul>
       <p style="font-size:24px;font-weight:900"><a href="tel:+15166876002">(516) 687-6002</a></p>
-      <p style="color:var(--muted)">Mon–Sat, 9 AM – 4 PM · info@snow-village.com</p>
+      <p style="color:var(--muted)">Mon–Sat, 9 AM – 4 PM · info@villoshop.com</p>
     </div>
-    <form onsubmit="alert('框架演示，表单还没接');return false;">
+    <form id="qf">
+      <input type="text" name="website" tabindex="-1" autocomplete="off" style="position:absolute;left:-9999px" aria-hidden="true">
       <div class="f2">
-        <div><label>Name *</label><input></div>
-        <div><label>Phone *</label><input></div>
+        <div><label>Name *</label><input name="name" required></div>
+        <div><label>Phone *</label><input name="phone" type="tel" required></div>
       </div>
-      <label>Email</label><input>
+      <label>Email</label><input name="email" type="email">
       <div class="f2">
-        <div><label>Project type *</label><select><option>Select…</option><option>Repair / not cooling</option><option>Maintenance / tune-up</option><option>Replace an existing system</option><option>New install / build-out</option><option>Add cooling to part of the space</option><option>Not sure yet</option></select></div>
-        <div><label>Property type *</label><select><option>Select…</option><option>Restaurant / bar</option><option>Supermarket / deli</option><option>Office</option><option>Retail store</option><option>Warehouse / industrial</option><option>Medical / dental</option><option>Multi-family</option><option>Home (mini-split)</option><option>Other</option></select></div>
+        <div><label>Project type *</label><select name="project" required><option value="">Select…</option><option>Repair / not cooling</option><option>Maintenance / tune-up</option><option>Replace an existing system</option><option>New install / build-out</option><option>Add cooling to part of the space</option><option>Not sure yet</option></select></div>
+        <div><label>Property type *</label><select name="property" required><option value="">Select…</option><option>Restaurant / bar</option><option>Supermarket / deli</option><option>Office</option><option>Retail store</option><option>Warehouse / industrial</option><option>Medical / dental</option><option>Multi-family</option><option>Home (mini-split)</option><option>Other</option></select></div>
       </div>
       <div class="f2">
-        <div><label>Location *</label><select><option>Select…</option><option>Manhattan</option><option>Queens</option><option>Brooklyn</option><option>The Bronx</option><option>Staten Island</option><option>Long Island</option><option>Westchester</option><option>New Jersey</option><option>Other</option></select></div>
-        <div><label>Approx. sq ft</label><input></div>
+        <div><label>Location *</label><select name="location" required><option value="">Select…</option><option>Manhattan</option><option>Queens</option><option>Brooklyn</option><option>The Bronx</option><option>Staten Island</option><option>Long Island</option><option>Westchester</option><option>New Jersey</option><option>Other</option></select></div>
+        <div><label>Approx. sq ft</label><input name="sqft"></div>
       </div>
-      <label>Anything else?</label><textarea></textarea>
+      <label>Anything else?</label><textarea name="message"></textarea>
       <button class="btn" type="submit">Request My Free Assessment</button>
+      <p id="qf-msg" style="margin-top:12px;font-weight:700"></p>
     </form>
   </div>
 </section>
@@ -291,7 +293,7 @@
   <div class="wrap">
     <div class="cols">
       <div><b>VILLO Appliance &amp; AC</b><br>Heating &amp; cooling installation, repair &amp; maintenance<br>New York metro</div>
-      <div><b>Contact</b><br>(516) 687-6002<br>info@snow-village.com</div>
+      <div><b>Contact</b><br>(516) 687-6002<br>info@villoshop.com</div>
       <div><b>Location</b><br>485 S Broadway Suite 17<br>Hicksville, NY 11801<br>Mon–Sat, 9 AM – 4 PM</div>
     </div>
     <div class="legal">Installation contracts and insurance provided by Snow Village Commercial Equipment Inc. · © 2026 VILLO Appliance &amp; AC</div>
@@ -300,5 +302,17 @@
 
 <a class="mcall" href="tel:+15166876002">Call (516) 687-6002 — Free Assessment</a>
 
+<script>
+document.getElementById('qf').addEventListener('submit', function (e) {
+  e.preventDefault();
+  var f = e.target, btn = f.querySelector('button'), msg = document.getElementById('qf-msg');
+  var data = new URLSearchParams(new FormData(f)); data.append('page', location.href);
+  btn.disabled = true; btn.textContent = 'Sending…';
+  fetch('https://script.google.com/macros/s/AKfycbw9EtwjO1sklYIJxmBacBaiXuRi6SymAhqTEetUZrj-qF5ySLpgLcpiiqocoTeKAXN7/exec', { method: 'POST', mode: 'no-cors', body: data })
+    .then(function () { f.reset(); msg.style.color = '#1E7A3C'; msg.textContent = "Thanks! We'll call you back within one business day."; })
+    .catch(function () { msg.style.color = '#C8372D'; msg.textContent = 'Something went wrong. Please call (516) 687-6002.'; })
+    .finally(function () { btn.disabled = false; btn.textContent = 'Request My Free Assessment'; });
+});
+</script>
 </body>
 </html>
