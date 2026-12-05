@@ -79,6 +79,14 @@
   .svc .more{display:inline-block;margin-top:10px;font-size:14px;font-weight:700;color:var(--wine)}
   .sys{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}
   .sys .s{background:#fff;border:1px solid var(--line)}
+  h2+.steps,h2+.cards{margin-top:28px}
+  .sys.five{grid-template-columns:repeat(6,1fr)}
+  .sys.five .s{grid-column:span 2}
+  .sys.five .s:nth-child(4),.sys.five .s:nth-child(5){grid-column:span 3}
+  .sys.five .s:nth-child(4) img,.sys.five .s:nth-child(5) img{height:240px}
+  a.c{display:block}
+  a.c:hover{border-color:var(--wine)}
+  .c .more{display:inline-block;margin-top:10px;font-size:14px;font-weight:700;color:var(--wine)}
   .sys img{width:100%;height:190px;object-fit:cover;display:block}
   .sys .in{padding:20px}
   .sys h3{font-size:18px;margin-bottom:6px}
@@ -139,10 +147,12 @@
     .hero .grid2,.quote{grid-template-columns:1fr}
     .hero h1,.hero.sm h1{font-size:32px}
     .hero img,.hero.sm img{height:220px}
-    .cards,.svc,.sys,.proj,.proj.p3,.proj.p2,.strip .row,footer .cols{grid-template-columns:1fr}
+    .cards,.svc,.sys,.sys.five,.proj,.proj.p3,.proj.p2,.strip .row,footer .cols{grid-template-columns:1fr}
     .strip .row div{border-right:none;border-bottom:1px solid #3A4048}
     .steps,.steps.s4{grid-template-columns:1fr}
     .st{border-right:none;border-bottom:1px solid var(--line)}
+    .sys.five .s,.sys.five .s:nth-child(4),.sys.five .s:nth-child(5){grid-column:auto}
+    .sys.five .s:nth-child(4) img,.sys.five .s:nth-child(5) img{height:190px}
     .ticks,.f2{grid-template-columns:1fr}
     .two{grid-template-columns:1fr}
     .mcall{display:block;position:fixed;bottom:0;left:0;right:0;background:var(--ink);color:#fff;text-align:center;font-weight:800;padding:14px;z-index:20}

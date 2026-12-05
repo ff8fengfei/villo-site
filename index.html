@@ -79,6 +79,14 @@
   .svc .more{display:inline-block;margin-top:10px;font-size:14px;font-weight:700;color:var(--wine)}
   .sys{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}
   .sys .s{background:#fff;border:1px solid var(--line)}
+  h2+.steps,h2+.cards{margin-top:28px}
+  .sys.five{grid-template-columns:repeat(6,1fr)}
+  .sys.five .s{grid-column:span 2}
+  .sys.five .s:nth-child(4),.sys.five .s:nth-child(5){grid-column:span 3}
+  .sys.five .s:nth-child(4) img,.sys.five .s:nth-child(5) img{height:240px}
+  a.c{display:block}
+  a.c:hover{border-color:var(--wine)}
+  .c .more{display:inline-block;margin-top:10px;font-size:14px;font-weight:700;color:var(--wine)}
   .sys img{width:100%;height:190px;object-fit:cover;display:block}
   .sys .in{padding:20px}
   .sys h3{font-size:18px;margin-bottom:6px}
@@ -139,10 +147,12 @@
     .hero .grid2,.quote{grid-template-columns:1fr}
     .hero h1,.hero.sm h1{font-size:32px}
     .hero img,.hero.sm img{height:220px}
-    .cards,.svc,.sys,.proj,.proj.p3,.proj.p2,.strip .row,footer .cols{grid-template-columns:1fr}
+    .cards,.svc,.sys,.sys.five,.proj,.proj.p3,.proj.p2,.strip .row,footer .cols{grid-template-columns:1fr}
     .strip .row div{border-right:none;border-bottom:1px solid #3A4048}
     .steps,.steps.s4{grid-template-columns:1fr}
     .st{border-right:none;border-bottom:1px solid var(--line)}
+    .sys.five .s,.sys.five .s:nth-child(4),.sys.five .s:nth-child(5){grid-column:auto}
+    .sys.five .s:nth-child(4) img,.sys.five .s:nth-child(5) img{height:190px}
     .ticks,.f2{grid-template-columns:1fr}
     .two{grid-template-columns:1fr}
     .mcall{display:block;position:fixed;bottom:0;left:0;right:0;background:var(--ink);color:#fff;text-align:center;font-weight:800;padding:14px;z-index:20}
@@ -187,28 +197,19 @@
     <div>
       <div class="eyebrow">New York Air Conditioning</div>
       <h1>Air Conditioning &amp; Heat Pump Installation in New York.</h1>
-      <p class="lead">Mini-splits, central AC, heat pumps and rooftop units for homes, restaurants, stores and offices — sized, installed and started up by our own crew.</p>
+      <p class="lead">Mini-splits, central AC, ceiling cassettes and rooftop units for homes, restaurants, stores and offices, installed by our own crew.</p>
       <div class="btns">
         <a class="btn" href="#quote">Get a Free On-Site Assessment</a>
         <a class="btn line" href="/repair/">Need a Repair?</a>
       </div>
       <div class="ticks">
-        <div>Licensed &amp; insured</div>
+        <div>Licensed, insured, EPA-certified</div>
         <div>Free on-site assessment</div>
         <div>Written quote before any work</div>
-        <div>1-year full warranty</div>
+        <div>1-year warranty, parts &amp; labor</div>
       </div>
     </div>
-    <img src="/img/rooftop-condensers.jpg" alt="Air conditioning installation by Villo in New York">
-  </div>
-</div>
-
-<div class="strip">
-  <div class="wrap row">
-    <div><b>Licensed Contractor</b><span>EPA-certified technicians</span></div>
-    <div><b>Full Install Handled</b><span>One contract, one contact</span></div>
-    <div><b>1-Year Full Warranty</b><span>Parts &amp; labor included</span></div>
-    <div><b>Any Brand</b><span>Gree, Midea &amp; U.S. brands</span></div>
+    <img src="/img/restaurant-36k-nl.jpg" alt="Outdoor AC unit installed on a brick wall in New York">
   </div>
 </div>
 
@@ -218,50 +219,18 @@
   <div class="wrap">
     <div class="eyebrow">What We Install</div>
     <h2>Every kind of AC, one installer</h2>
-    <p class="sub">New installs, full replacements and build-outs — homes and businesses. We recommend the type after we see the space.</p>
-    <div class="sys">
-      <div class="s"><img src="/img/li-9-gree-units.jpg" alt="Ductless mini-split &amp; multi-zone" loading="lazy"><div class="in"><h3>Ductless mini-split &amp; multi-zone</h3><p>A wall unit per room on one or more outdoor units. No ductwork needed — each room gets its own temperature.</p></div></div>
-      <div class="s"><img src="/img/li-mitsubishi-hyperheat.jpg" alt="Central AC &amp; ducted systems" loading="lazy"><div class="in"><h3>Central AC &amp; ducted systems</h3><p>Condenser plus air handler on your duct system. New installs, full replacements and new duct runs.</p></div></div>
-      <div class="s"><img src="/img/queens-daikin-facade.jpg" alt="Heat pumps (cool + heat)" loading="lazy"><div class="in"><h3>Heat pumps (cool + heat)</h3><p>The same AC that also heats. Cold-climate models rated for New York winters — and eligible for utility rebates.</p></div></div>
+    <p class="sub">Every photo here is one of our own jobs. We recommend the system after we see the space.</p>
+    <div class="sys five">
+      <div class="s"><img src="/img/queens-daikin-facade.jpg" alt="Ductless mini-splits" loading="lazy"><div class="in"><h3>Ductless mini-splits</h3><p>One outdoor unit, a wall unit in each room. No ductwork, each room set on its own. Heat pump models heat in winter too.</p></div></div>
+      <div class="s"><img src="/img/li-mitsubishi-hyperheat.jpg" alt="Central AC &amp; ducted heat pumps" loading="lazy"><div class="in"><h3>Central AC &amp; ducted heat pumps</h3><p>Outdoor unit plus an air handler on your duct system. New installs, full replacements and new duct runs.</p></div></div>
       <div class="s"><img src="/img/retail-cassette-install.jpg" alt="Ceiling cassettes" loading="lazy"><div class="in"><h3>Ceiling cassettes</h3><p>Flush in the ceiling, air in four directions. Common in stores, offices and open living areas.</p></div></div>
-      <div class="s"><img src="/img/rooftop-condensers.jpg" alt="Rooftop units (RTU)" loading="lazy"><div class="in"><h3>Rooftop units (RTU)</h3><p>Packaged rooftop replacement and new curb work for restaurants, retail and single-story buildings.</p></div></div>
-      <div class="s"><img src="/img/ramen-shop-condensers.jpg" alt="Restaurants, VRF &amp; build-outs" loading="lazy"><div class="in"><h3>Restaurants, VRF &amp; build-outs</h3><p>Multi-system commercial jobs, VRF for tenant spaces, and cooling that works next to a kitchen hood.</p></div></div>
+      <div class="s"><img src="/img/rooftop-condensers-nl.jpg" alt="Rooftop installs" loading="lazy"><div class="in"><h3>Rooftop installs</h3><p>Condensers set on stands on the roof with line sets run clean, plus packaged rooftop unit (RTU) replacement on the existing curb.</p></div></div>
+      <div class="s"><img src="/img/ramen-shop-nl.jpg" alt="Restaurants &amp; commercial" loading="lazy"><div class="in"><h3>Restaurants &amp; commercial</h3><p>Multi-system jobs, VRF for tenant spaces, and cooling that keeps up next to a hot kitchen line.</p></div></div>
     </div>
     <div style="margin-top:40px">
       <h3 style="font-size:18px">Brands we install</h3>
-      <p style="color:var(--muted);font-size:15px">We're not tied to one manufacturer — we pick the unit that fits your space and budget.</p>
+      <p style="color:var(--muted);font-size:15px">Not tied to one manufacturer. We pick the unit that fits your space and budget.</p>
       <div class="brands"><span>GREE</span><span>MIDEA</span><span>+ LEADING U.S. BRANDS</span></div>
-    </div>
-  </div>
-</section>
-
-<section class="paper" id="projects">
-  <div class="wrap">
-    <div class="eyebrow">Recent Installs</div>
-    <h2>Real AC jobs in New York</h2>
-    <p class="sub">No stock photos. These are our own installs.</p>
-    <div class="proj ">
-      <div><img src="/img/retail-cassette-install.jpg" alt="Ceiling cassette AC installation in a New York retail store" loading="lazy"><h3>Retail store — ceiling cassette AC</h3><p>Cooling the sales floor without taking wall or floor space.</p></div>
-      <div><img src="/img/rooftop-condensers.jpg" alt="Row of mini-split condensers installed on a New York rooftop" loading="lazy"><h3>Rooftop condensers — multi-unit install</h3><p>Outdoor units set on pads, line sets and wiring run clean along the roof.</p></div>
-      <div><img src="/img/restaurant-36k-gree.jpg" alt="36,000 BTU Gree condenser mounted on a restaurant brick wall" loading="lazy"><h3>Restaurant — added 36K BTU system</h3><p>Existing central air could not keep up at peak hours. We added a 36,000 BTU heat pump for the dining room.</p></div>
-      <div><img src="/img/ramen-shop-condensers.jpg" alt="Stacked Gree condensers on the brick wall of a Flushing ramen shop" loading="lazy"><h3>Ramen shop, Flushing — kitchen cooling</h3><p>Wall-mounted outdoor units on brackets, so the hot kitchen stays workable all summer.</p></div>
-      <div><img src="/img/li-mitsubishi-hyperheat.jpg" alt="Mitsubishi Hyper-Heat outdoor unit during vacuum and startup" loading="lazy"><h3>Long Island — Mitsubishi central heat pump</h3><p>Old ducted system removed. New attic air handler, new line set, Hyper-Heat outdoor unit. Rebate-eligible.</p></div>
-      <div><img src="/img/li-9-gree-units.jpg" alt="Nine Gree heat pump systems delivered for a Long Island house" loading="lazy"><h3>Long Island house — 9 systems, one job</h3><p>Nine heat pump systems with a new electrical layout, installed and tested in one project.</p></div>
-      <div><img src="/img/queens-daikin-facade.jpg" alt="Daikin condenser mounted on a brick facade in Queens" loading="lazy"><h3>Queens — 4 Daikin systems</h3><p>Condensers wall-mounted on the brick facade with neat line-set covers.</p></div>
-      <div><img src="/img/flushing-steam-boiler.jpg" alt="New steam boiler installed in a Flushing basement" loading="lazy"><h3>Flushing — 30-year steam boiler replaced</h3><p>Old boiler removed, new boiler set, near-boiler piping redone, fired and tested.</p></div>
-    </div>
-  </div>
-</section>
-
-<section id="more">
-  <div class="wrap">
-    <div class="eyebrow">Also From VILLO</div>
-    <h2>Heating, repairs and rebates</h2>
-    <p class="sub">&nbsp;</p>
-    <div class="svc">
-      <a href="/heating/"><img src="/img/flushing-steam-boiler.jpg" alt="Boiler installation" loading="lazy"><div class="in"><h3>Boilers &amp; Furnaces</h3><p>Gas boiler and furnace installation and replacement.</p><span class="more">Learn more →</span></div></a>
-      <a href="/repair/"><img src="/img/queens-daikin-facade.jpg" alt="AC repair" loading="lazy"><div class="in"><h3>Repair &amp; Maintenance</h3><p>No heat, no cooling, leaks, error codes. Tune-ups. Any brand.</p><span class="more">Learn more →</span></div></a>
-      <a href="/insulation/"><img src="/img/insulation-wall.jpg" alt="Wall insulation being installed" loading="lazy"><div class="in"><h3>Insulation Rebates</h3><p>Insulation and air sealing through New York's EmPower+ program — check if you qualify.</p><span class="more">Learn more →</span></div></a>
     </div>
   </div>
 </section>
@@ -269,36 +238,45 @@
 <section class="paper" id="how">
   <div class="wrap">
     <div class="eyebrow">How It Works</div>
-    <h2>From first call to cold air in five steps</h2>
-    <p class="sub">&nbsp;</p>
+    <h2>From first call to cold air</h2>
     <div class="steps">
-      <div class="st"><div class="n">01</div><h3>Call or send the form</h3><p>Tell us the space and what's happening now.</p></div>
-      <div class="st"><div class="n">02</div><h3>Free on-site assessment</h3><p>We check the space, roof, electrical and existing equipment.</p></div>
-      <div class="st"><div class="n">03</div><h3>Written quote</h3><p>Itemized — the number you'd sign.</p></div>
+      <div class="st"><div class="n">01</div><h3>Call or send the form</h3><p>Tell us the space and what's there now.</p></div>
+      <div class="st"><div class="n">02</div><h3>Site visit</h3><p>We check the space, roof, electrical and existing equipment.</p></div>
+      <div class="st"><div class="n">03</div><h3>Your price</h3><p>Itemized: the number you'd sign.</p></div>
       <div class="st"><div class="n">04</div><h3>Installation</h3><p>Rigging, line sets, duct, electrical hook-up, controls.</p></div>
-      <div class="st"><div class="n">05</div><h3>Startup &amp; handover</h3><p>Commissioned, explained, and backed by a 1-year warranty.</p></div>
+      <div class="st"><div class="n">05</div><h3>Startup &amp; handover</h3><p>Tested, commissioned and walked through with you.</p></div>
     </div>
   </div>
 </section>
 
-<section id="area">
+<section id="more">
+  <div class="wrap">
+    <div class="eyebrow">Also From VILLO</div>
+    <h2>Heating, repairs and insulation</h2>
+    <div class="cards">
+      <a class="c" href="/heating/"><h3>Boilers &amp; Furnaces</h3><p>Gas boiler and furnace installation and replacement.</p><span class="more">Learn more →</span></a>
+      <a class="c" href="/repair/"><h3>Repair &amp; Maintenance</h3><p>No heat, no cooling, leaks, error codes. Tune-ups. Any brand.</p><span class="more">Learn more →</span></a>
+      <a class="c" href="/insulation/"><h3>Insulation Rebates</h3><p>Insulation and air sealing through New York's EmPower+ program.</p><span class="more">Learn more →</span></a>
+    </div>
+  </div>
+</section>
+
+<section class="paper" id="area">
   <div class="wrap">
     <div class="eyebrow">Service Area</div>
     <h2>We install across the New York metro</h2>
-    <p class="sub">Further out? Ask us — we'll tell you straight whether we can crew it.</p>
+    <p class="sub">Further out? Ask us. We'll tell you straight whether we can crew it.</p>
     <div class="area"><span>Manhattan</span><span>Queens</span><span>Brooklyn</span><span>The Bronx</span><span>Staten Island</span><span>Long Island</span><span>Westchester</span><span>New Jersey</span></div>
   </div>
 </section>
 
-<section class="paper faq" id="faq">
+<section class="faq" id="faq">
   <div class="wrap">
     <div class="eyebrow">FAQ</div>
     <h2>Common questions</h2>
-    <details><summary>Mini-split or central AC?</summary><p>If you have good ductwork, central or a ducted heat pump is usually cleanest. No ducts, or only some rooms need it — mini-splits.</p></details>
+    <details><summary>Mini-split or central AC?</summary><p>If you have good ductwork, central or a ducted heat pump is usually cleanest. No ducts, or only some rooms need it: mini-splits.</p></details>
     <details><summary>Rooftop unit or split system?</summary><p>Mostly a building question. With roof access and a curb, an RTU is usually the cleaner replacement. Without one, or when you need separate zones, a split or VRF setup makes more sense.</p></details>
-    <details><summary>Which brand should I get?</summary><p>We install Gree, Midea and major U.S. brands. We'll recommend what fits your space, budget and lead time after the site visit.</p></details>
-    <details><summary>How long does an install take?</summary><p>A single mini-split is often one day; a rooftop replacement a day or two on site. New duct or electrical takes longer. We give you the schedule with the quote.</p></details>
-    <details><summary>Can I get a rebate?</summary><p>If you install a heat pump with PSEG Long Island or Con Edison, often yes. See <a href='/rebates/' style='text-decoration:underline'>Heat Pump &amp; AC Rebates</a>.</p></details>
+    <details><summary>How long does an install take?</summary><p>A single mini-split is often one day; a rooftop replacement a day or two on site. New duct or electrical takes longer. You get the schedule with the quote.</p></details>
     <details><summary>Do you handle permits?</summary><p>We tell you at quote time exactly what your job needs and who's pulling it.</p></details>
     <details><summary>Can you work with our GC?</summary><p>Yes. We coordinate with your GC and electrician and provide insurance certificates for the building.</p></details>
   </div>
@@ -309,12 +287,7 @@
     <div>
       <div class="eyebrow">Get Started</div>
       <h2>Request a quote or book a repair</h2>
-      <ul>
-        <li>Free, no-obligation on-site assessment</li>
-        <li>Proper load calculation, not a guess</li>
-        <li>Itemized written quote before any work</li>
-        <li>1-year full warranty, parts and labor</li>
-      </ul>
+
       <p style="font-size:24px;font-weight:900"><a href="tel:+15166876002">(516) 687-6002</a></p>
       <p style="color:var(--muted)">Mon–Sat, 9 AM – 4 PM · info@villoshop.com</p>
     </div>
