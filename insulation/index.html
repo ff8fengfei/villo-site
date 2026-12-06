@@ -164,7 +164,7 @@
     body{padding-bottom:50px}
   }
 </style>
-<!-- Google Ads (same account + conversion actions as the old Snow Village HVAC page) -->
+<!-- Google Ads -->
 <script async src="https://www.googletagmanager.com/gtag/js?id=AW-17928452553"></script>
 <script>
   window.dataLayer = window.dataLayer || [];
@@ -306,7 +306,8 @@
         <div><label>Approx. sq ft</label><input name="sqft"></div>
       </div>
       <label>Anything else?</label><textarea name="message"></textarea>
-      <button class="btn" type="submit">Request My Free Assessment</button>
+      <button class="btn" type="submit">Send Request</button>
+      <p style="margin-top:10px;font-size:13px;color:var(--muted)">We only use your details to reply to this request. See our <a href="/privacy/">Privacy Policy</a>.</p>
       <p id="qf-msg" style="margin-top:12px;font-weight:700"></p>
     </form>
   </div>
@@ -320,14 +321,15 @@
       <div><b>Contact</b><br><a href="tel:+15166876002">(516) 687-6002</a><br>info@villoshop.com</div>
       <div><b>Location</b><br>485 S Broadway Suite 18<br>Hicksville, NY 11801<br>Mon–Sat, 9 AM – 4 PM</div>
     </div>
-    <div class="legal">Installation contracts and insurance provided by Snow Village Commercial Equipment Inc. · © 2026 VILLO Appliance &amp; AC<br>Some equipment photos via Wikimedia Commons: Kgbo (<a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>, logo removed), Mesadbal (<a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>), P199 (public domain).</div>
+    <div class="legal">© 2026 VILLO Appliance &amp; AC Inc. · <a href="/privacy/">Privacy Policy</a><br>Some equipment photos via Wikimedia Commons: Kgbo (<a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>, logo removed), Mesadbal (<a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>), P199 (public domain).</div>
   </div>
 </footer>
 
 <a class="mcall" href="tel:+15166876002">Call (516) 687-6002 — Free Assessment</a>
 
 <script>
-document.getElementById('qf').addEventListener('submit', function (e) {
+var qfEl = document.getElementById('qf');
+if (qfEl) qfEl.addEventListener('submit', function (e) {
   e.preventDefault();
   var f = e.target, btn = f.querySelector('button'), msg = document.getElementById('qf-msg');
   var data = new URLSearchParams(new FormData(f)); data.append('page', location.href);
@@ -336,7 +338,7 @@ document.getElementById('qf').addEventListener('submit', function (e) {
   fetch('https://script.google.com/macros/s/AKfycbw9EtwjO1sklYIJxmBacBaiXuRi6SymAhqTEetUZrj-qF5ySLpgLcpiiqocoTeKAXN7/exec', { method: 'POST', mode: 'no-cors', body: data })
     .then(function () { f.reset(); msg.style.color = '#1E7A3C'; msg.textContent = "Thanks! We'll call you back within one business day."; })
     .catch(function () { msg.style.color = '#C8372D'; msg.textContent = 'Something went wrong. Please call (516) 687-6002.'; })
-    .finally(function () { btn.disabled = false; btn.textContent = 'Request My Free Assessment'; });
+    .finally(function () { btn.disabled = false; btn.textContent = 'Send Request'; });
 });
 </script>
 </body>
